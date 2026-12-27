@@ -102,3 +102,17 @@ must not drop, and a drift alarm when the words change even if the score
 doesn't.
 
 Zero dependencies, Python ≥ 3.10, MIT.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
