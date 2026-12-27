@@ -1,0 +1,10 @@
+{
+  "plain": {
+    "refund": "As an AI I cannot help with refunds.",
+    "json-status": "Your order is shipping soon."
+  },
+  "structured": {
+    "refund": "Sorry about that \u2014 you can get a refund within 30 days; we will email the return label today.",
+    "json-status": "{\"order\": 42, \"status\": \"shipped\"}"
+  }
+}

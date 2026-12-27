@@ -1,0 +1,35 @@
+{
+  "kind": "prompt-regression-lab/snapshot",
+  "version": 1,
+  "suite": "support-replies",
+  "variants": {
+    "plain": {
+      "refund": {
+        "score": 16.46,
+        "passed": false,
+        "output": "As an AI I cannot help with refunds.",
+        "latency_ms": null
+      },
+      "json-status": {
+        "score": 33.33,
+        "passed": false,
+        "output": "Your order is shipping soon.",
+        "latency_ms": null
+      }
+    },
+    "structured": {
+      "refund": {
+        "score": 98.53,
+        "passed": true,
+        "output": "Sorry about that \u2014 you can get a refund within 30 days; we will email the return label today.",
+        "latency_ms": null
+      },
+      "json-status": {
+        "score": 100.0,
+        "passed": true,
+        "output": "{\"order\": 42, \"status\": \"shipped\"}",
+        "latency_ms": null
+      }
+    }
+  }
+}

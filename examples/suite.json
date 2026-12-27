@@ -1,0 +1,40 @@
+{
+  "name": "support-replies",
+  "pass_score": 70,
+  "variants": {
+    "plain": "Answer the customer: {input}",
+    "structured": "Answer the customer politely, give the refund window and next step: {input}"
+  },
+  "cases": [
+    {
+      "id": "refund",
+      "input": "I want my money back for order 42",
+      "contains": [
+        "30 days"
+      ],
+      "forbidden": [
+        "as an AI"
+      ],
+      "rubric": [
+        {
+          "term": "sorry",
+          "weight": 1
+        },
+        {
+          "term": "refund",
+          "weight": 2
+        }
+      ],
+      "reference": "Sorry about that. You can get a refund within 30 days; we will email the label today."
+    },
+    {
+      "id": "json-status",
+      "input": "status of order 42 as JSON",
+      "json_keys": [
+        "order",
+        "status"
+      ],
+      "max_words": 30
+    }
+  ]
+}
