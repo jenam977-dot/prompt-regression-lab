@@ -25,7 +25,7 @@ import urllib.request
 from collections import Counter
 from dataclasses import dataclass, field
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?", re.I)
 _NUMBER_RE = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")
