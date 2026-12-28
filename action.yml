@@ -1,0 +1,74 @@
+name: Prompt Regression Lab
+description: Score prompt variants against a test suite in CI and fail on regression vs a baseline.
+author: Manas Jena
+branding:
+  icon: message-square
+  color: purple
+inputs:
+  suite:
+    description: Suite JSON file
+    required: true
+  outputs:
+    description: Recorded outputs JSON (empty = live endpoint mode, needs endpoint/model)
+    required: false
+    default: ""
+  baseline:
+    description: Baseline snapshot/report JSON for drift and regression checks (empty = off)
+    required: false
+    default: ""
+  fail-under:
+    description: Fail the job if the winning variant scores below this (empty = off)
+    required: false
+    default: ""
+  fail-on-regression:
+    description: "Fail the job on regression vs baseline: true or false"
+    required: false
+    default: "false"
+  format:
+    description: "Report format: table, json, markdown or html"
+    required: false
+    default: "table"
+  version:
+    description: prompt-regression-lab version to install from PyPI (empty = latest)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install Prompt Regression Lab
+      shell: bash
+      env:
+        PRL_VERSION: ${{ inputs.version }}
+      run: |
+        if [ -n "$PRL_VERSION" ]; then
+          pip install "prompt-regression-lab==$PRL_VERSION"
+        else
+          pip install prompt-regression-lab
+        fi
+    - name: Run prompt suite
+      shell: bash
+      env:
+        PRL_SUITE: ${{ inputs.suite }}
+        PRL_OUTPUTS: ${{ inputs.outputs }}
+        PRL_BASELINE: ${{ inputs.baseline }}
+        PRL_FAIL_UNDER: ${{ inputs.fail-under }}
+        PRL_FAIL_ON_REGRESSION: ${{ inputs.fail-on-regression }}
+        PRL_FORMAT: ${{ inputs.format }}
+      run: |
+        args=(run "$PRL_SUITE" --format "$PRL_FORMAT")
+        if [ -n "$PRL_OUTPUTS" ]; then
+          args+=(--outputs "$PRL_OUTPUTS")
+        fi
+        if [ -n "$PRL_BASELINE" ]; then
+          args+=(--baseline "$PRL_BASELINE")
+        fi
+        if [ -n "$PRL_FAIL_UNDER" ]; then
+          args+=(--fail-under "$PRL_FAIL_UNDER")
+        fi
+        if [ "$PRL_FAIL_ON_REGRESSION" = "true" ]; then
+          args+=(--fail-on-regression)
+        fi
+        prompt-lab "${args[@]}"

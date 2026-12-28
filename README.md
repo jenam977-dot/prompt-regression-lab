@@ -10,6 +10,20 @@ with proof, and detects drift/regressions against a baseline snapshot. It
 works on recorded outputs (free, CI-friendly, zero tokens) or live against
 any OpenAI-compatible endpoint.
 
+As a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: jenam977-dot/prompt-regression-lab@v0.2.0
+  with:
+    suite: suite.json
+    outputs: outputs.json
+    baseline: baseline.json
+    fail-on-regression: "true"
+```
+
+Or directly:
+
 ```bash
 pip install prompt-regression-lab
 prompt-lab init

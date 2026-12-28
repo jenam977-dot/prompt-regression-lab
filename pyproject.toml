@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prompt-regression-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compare prompt variants, score outputs, and catch drift/regressions against a baseline"
 readme = "README.md"
 license = { text = "MIT" }
