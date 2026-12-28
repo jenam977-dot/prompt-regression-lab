@@ -1,0 +1,13 @@
+name: Prompt Regression Lab (dogfood)
+on: [push, pull_request]
+jobs:
+  prompt-regression-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          suite: examples/suite.json
+          outputs: examples/outputs.json
+          baseline: examples/baseline.json
+          fail-on-regression: "true"
